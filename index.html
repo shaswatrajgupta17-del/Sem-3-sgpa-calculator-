@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b63">
+  <meta name="description" content="A clear, class-wide MRIIRS Semester III marks, grade, SGPA and CGPA calculator for B.Tech CSE AI & ML students.">
+  <title>MRIIRS Semester III SGPA Calculator</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">M</div>
+        <div>
+          <p class="eyebrow">MRIIRS · B.Tech CSE (AI &amp; ML)</p>
+          <h1>Semester III Calculator</h1>
+        </div>
+      </div>
+      <div class="header-credit">Made by <strong>Shashwat</strong></div>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">ACADEMIC PERFORMANCE TOOL</p>
+        <h2>Know where you stand.<br><span>Plan what you need.</span></h2>
+        <p class="intro-copy">Enter your internal marks and expected or obtained external marks. See subject grades, required marks for a target grade, projected SGPA and estimated CGPA.</p>
+      </div>
+      <aside class="rule-note">
+        <strong>How results are estimated</strong>
+        <p>Uses the MRIIRS grade-point scale and percentage bands configured below. No relative-marking adjustment or separate internal/external passing rule is applied.</p>
+      </aside>
+    </section>
+
+    <section class="summary-grid" aria-label="Semester summary">
+      <article class="summary-card primary-card">
+        <p>Projected SGPA</p>
+        <strong id="summary-sgpa">—</strong>
+        <small id="summary-sgpa-note">Enter marks to calculate</small>
+      </article>
+      <article class="summary-card">
+        <p>Estimated CGPA</p>
+        <strong id="summary-cgpa">—</strong>
+        <small id="summary-cgpa-note">Add previous CGPA and credits</small>
+      </article>
+      <article class="summary-card">
+        <p>Credits covered</p>
+        <strong id="summary-credits">0 / 26</strong>
+        <small id="summary-coverage">No subject marks entered</small>
+      </article>
+      <article class="summary-card">
+        <p>Subjects completed</p>
+        <strong id="summary-subjects">0 / 10</strong>
+        <small>Based on entered internal and external marks</small>
+      </article>
+    </section>
+
+    <nav class="section-nav" aria-label="Calculator sections">
+      <a href="#subjects">Subject marks</a>
+      <a href="#sgpa-planner">SGPA target</a>
+      <a href="#cgpa-planner">CGPA target</a>
+      <a href="#grading-scale">Grading rules</a>
+    </nav>
+
+    <section id="subjects" class="content-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 · MARKS ENTRY</p>
+          <h2>Subject-wise calculator</h2>
+          <p>Enter internal marks and your expected external marks. When results arrive, replace the expected value with your actual marks.</p>
+        </div>
+        <div class="section-actions">
+          <button class="button button-secondary" id="clear-marks" type="button">Clear marks</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="subject-table">
+          <thead>
+            <tr>
+              <th class="subject-col">Subject</th>
+              <th>Credits</th>
+              <th>Internal<br><span>Obtained / Max</span></th>
+              <th>External<br><span>Expected / Obtained</span></th>
+              <th>Target grade</th>
+              <th>Required external</th>
+              <th>Projected result</th>
+            </tr>
+          </thead>
+          <tbody id="subject-rows"></tbody>
+        </table>
+      </div>
+      <div class="table-footnote">
+        <span>Tip: Enter marks as numbers only. Leave a field blank if you do not know the marks yet.</span>
+        <span id="save-status" role="status" aria-live="polite">Changes are saved in this browser.</span>
+      </div>
+    </section>
+
+    <section id="sgpa-planner" class="content-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 · SEMESTER PLANNING</p>
+          <h2>Target SGPA planner</h2>
+          <p>Find the minimum external-mark combination needed to reach a semester SGPA target, based on the internal marks you enter.</p>
+        </div>
+      </div>
+      <div class="planner-grid">
+        <div class="planner-panel">
+          <label for="target-sgpa">Your target SGPA</label>
+          <div class="input-with-suffix">
+            <input id="target-sgpa" type="number" min="0" max="10" step="0.01" placeholder="e.g. 8.50">
+            <span>/ 10</span>
+          </div>
+          <button class="button button-primary" id="calculate-sgpa-plan" type="button">Calculate required marks</button>
+          <p class="helper-text">The planner searches grade combinations for all 10 subjects. Enter internal marks for every subject first.</p>
+        </div>
+        <div class="planner-result" id="sgpa-plan-result" aria-live="polite">
+          <p class="result-label">Your target plan</p>
+          <strong>Ready when you are</strong>
+          <p>Choose a target SGPA to see a subject-wise external-mark plan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cgpa-planner" class="content-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">03 · CUMULATIVE PLANNING</p>
+          <h2>CGPA calculator</h2>
+          <p>Each student enters their own previous academic record. No personal marks or CGPA are preloaded.</p>
+        </div>
+      </div>
+      <div class="cgpa-grid">
+        <div class="planner-panel">
+          <div class="field-group">
+            <label for="previous-cgpa">Previous CGPA</label>
+            <input id="previous-cgpa" type="number" min="0" max="10" step="0.01" placeholder="e.g. 7.80">
+          </div>
+          <div class="field-group">
+            <label for="previous-credits">Previously completed credits</label>
+            <input id="previous-credits" type="number" min="0" step="1" placeholder="e.g. 42">
+          </div>
+          <div class="field-group">
+            <label for="target-cgpa">Target CGPA (optional)</label>
+            <input id="target-cgpa" type="number" min="0" max="10" step="0.01" placeholder="e.g. 8.50">
+          </div>
+          <button class="button button-primary" id="calculate-cgpa-plan" type="button">Calculate CGPA requirement</button>
+          <p class="helper-text">For the most accurate result, enter your unrounded previous CGPA if available. If your CGPA is rounded, the estimate may differ slightly.</p>
+        </div>
+        <div class="planner-result" id="cgpa-plan-result" aria-live="polite">
+          <p class="result-label">Your cumulative result</p>
+          <strong>Previous record not entered</strong>
+          <p>Enter your previous CGPA and completed credits to calculate your estimated CGPA.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="grading-scale" class="content-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">04 · COLLEGE RULES</p>
+          <h2>Grade-point reference</h2>
+          <p>Grade points are taken from the MRIIRS grade-card reference. Percentage boundaries are used for estimation and can be reviewed here.</p>
+        </div>
+      </div>
+      <div class="grading-layout">
+        <div class="table-wrap">
+          <table class="grade-table">
+            <thead><tr><th>Grade</th><th>Grade point</th><th>Percentage range</th></tr></thead>
+            <tbody>
+              <tr><td>O</td><td>10</td><td>95% – 100%</td></tr>
+              <tr><td>A+</td><td>9</td><td>85% – 94.99%</td></tr>
+              <tr><td>A</td><td>8</td><td>75% – 84.99%</td></tr>
+              <tr><td>B+</td><td>7</td><td>65% – 74.99%</td></tr>
+              <tr><td>B</td><td>6</td><td>55% – 64.99%</td></tr>
+              <tr><td>C</td><td>5</td><td>45% – 54.99%</td></tr>
+              <tr><td>P</td><td>4</td><td>40% – 44.99%</td></tr>
+              <tr><td>F</td><td>0</td><td>Below 40%</td></tr>
+              <tr><td>AB</td><td>0</td><td>Absent (manual status)</td></tr>
+              <tr><td>AP</td><td>—</td><td>Audit Pass (excluded from GPA)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="formula-panel">
+          <h3>SGPA formula</h3>
+          <div class="formula">SGPA = Σ(C × G) / ΣC</div>
+          <p><strong>C</strong> = subject credits<br><strong>G</strong> = subject grade point</p>
+          <h3>CGPA formula</h3>
+          <div class="formula">CGPA = Total quality points / Total credits</div>
+          <p>Quality points are the sum of each subject's credits multiplied by its grade point across completed semesters.</p>
+          <p class="notice-text">The calculator uses the grade bands shown here and does not apply relative marking or separate internal/external passing criteria. University moderation or course-specific rules, if any, are not modelled.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bottom-tools" aria-label="Data tools">
+      <div>
+        <h2>Your data stays in this browser</h2>
+        <p>Marks and previous CGPA are stored locally on this device. Export a backup before changing devices or clearing browser data.</p>
+      </div>
+      <div class="tool-buttons">
+        <button class="button button-secondary" id="export-data" type="button">Download backup</button>
+        <label class="button button-secondary file-button" for="import-data">Import backup</label>
+        <input id="import-data" type="file" accept="application/json,.json" hidden>
+        <button class="button button-danger" id="reset-all" type="button">Reset calculator</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p><strong>MRIIRS · Semester III SGPA Calculator</strong></p>
+      <p>Made by Shashwat</p>
+      <p class="footer-small">An independent student utility. Not an official MRIIRS portal or result document.</p>
+    </footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

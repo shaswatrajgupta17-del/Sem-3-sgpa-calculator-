@@ -22,3 +22,7 @@ This is a static HTML/CSS/JavaScript app. In the repository settings, open **Pag
 
 ## Important
 This is an independent student utility, not an official MRIIRS portal or result document. The grade percentage bands are estimation settings shown in the calculator; verify university/course-specific rules before relying on projections.
+
+
+## GitHub Pages asset paths
+The page loads its stylesheet and script using relative paths so the project works under the repository subpath on GitHub Pages.
